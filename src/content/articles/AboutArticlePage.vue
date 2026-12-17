@@ -8,7 +8,7 @@ import ArticleTagList from "../../components/article/ArticleTagList.vue";
 import ArticleText from "../../components/article/ArticleText.vue";
 import InlineAccent from "../../components/article/InlineAccent.vue";
 import InlineCode from "../../components/article/InlineCode.vue";
-import Live2DCharacter from "../../components/article/Live2DCharacter.vue";
+import ParallaxContainer from "../../components/article/ParallaxContainer.vue";
 
 const interestedItems = [
   "Machine Learning",
@@ -53,7 +53,7 @@ const toolsItems = [
   <article>
     <header class="mb-12">
       <div class="my-8">
-        <Live2DCharacter :boil-intensity="1.5" />
+        <ParallaxContainer />
       </div>
       <ArticleHeading :level="1">
         About: 
@@ -97,11 +97,12 @@ const toolsItems = [
       </ArticleText>
       <ul class="list-disc pl-6 space-y-2 theme-text color-transition leading-relaxed">
         <li><strong><a href="https://github.com/szkr01/portfolio/" rel="noopener noreferrer" class="theme-accent hover:underline">portfolio</a></strong> - このページ自体</li>
-        <li><strong><a href="https://github.com/szkr01/ShaderEditor" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">Shader Editor</a></strong> - レイマーチングシーン内のオブジェクトを操作できるエディタ</li>
-        <li><strong><a href="https://github.com/szkr01/glassView" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">GlassView</a></strong> - 画像に抽象的なガラス屈折エフェクトを適用するWebアプリ</li>
-        <li><strong><a href="https://github.com/szkr01/PureILEMB" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">Pure ILEMB</a></strong> - ローカル画像生成環境向けの画像検索システム</li>
-        <li><strong><a href="https://github.com/szkr01/DOPE_ABLETON_MOD" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">DOPE ABLETON MOD</a></strong> - Ableton Liveにシェーダーによる動的視覚エフェクトを加えるMod</li>
-        <li><strong><a href="https://szkr01.github.io/WASTE_APPS/pages/OverSub.html" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">Sketch Book</a></strong> - 音韻を意識しながら書ける歌詞エディタ</li>
+        <li><strong><a href="https://github.com/szkr01/FastAnima" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">FastAnima</a></strong> - Animaに特化したC++ / CUDA製の画像生成推論サーバー</li>
+        <li><strong><a href="https://github.com/szkr01/MethodHell" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">MethodHell</a></strong> - メソッドチェーンとラムダ式だけで記述する、GCなし・静的型付けの式指向プログラミング言語</li>
+        <li><strong><a href="https://github.com/szkr01/minifarm" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">minifarm</a></strong> - Webページに埋め込めるMinecraft風の3Dミニチュア農園トイ（Contactページの左シーン）</li>
+        <li><strong><a href="https://github.com/szkr01/GooseStack" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">GooseStack</a></strong> - Ghidra 12.1.4のStack解析器を並列Gooseエンジンで置換するネイティブ拡張</li>
+        <li><strong><a href="https://github.com/szkr01/computer-mcp" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">computer-mcp</a></strong> - Windowsタスクトレイに常駐し、Tailscale Funnel経由で接続するRust製MCPサーバー</li>
+        <li><strong><a href="https://github.com/szkr01/tab-fx-rack" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">tab-fx-rack</a></strong> - YouTube / SoundCloudのタブ音声をリアルタイム加工するChrome拡張</li>
       </ul>
     </section>
   </article>

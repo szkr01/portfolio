@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 2026-12-17
+- AboutページのRecent Worksを最新作品（FastAnima、MethodHell、minifarm、GooseStack、computer-mcp、tab-fx-rack）に更新。
 - Contactページの左Canvasシーンを「minifarm」の直接統合（動的ESモジュール読込・単一rAF駆動・定常時2Dコピーなし・800ms live-mix遷移対応・離脱時破棄）に変更。
 - WorksにFastAnima、minifarm、tab-fx-rack、computer-mcp、MethodHell、GooseStack、GooseDecompilerを追加。
 

@@ -51,7 +51,7 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
       <ArticleHeading :level="2" accent bordered>Machine Learning</ArticleHeading>
       <ul class="list-disc pl-6 mt-4 space-y-2 theme-text color-transition leading-relaxed">
         <li>
-          <strong><ArticleLink>FastAnima</ArticleLink></strong> (Private)
+          <strong><ArticleLink href="https://github.com/szkr01/FastAnima">FastAnima</ArticleLink></strong>
           <br/>
           Anima に特化した C++ / CUDA 製の画像生成推論サーバー。Python / PyTorch 不要で BF16・INT8-ConvRot・Blackwell NVFP4・LoRA に対応。
         </li>
