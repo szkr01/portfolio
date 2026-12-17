@@ -33,7 +33,8 @@ export const canvasScenes: CanvasSceneDefinition[] = [
     id: "contact",
     runtimeKey: "minifarm",
     kind: "interactive",
-    themeMode: "light",
+    themeMode: "dark",
+    themeStrategy: "average",
     transitionId: "live-mix",
     source: {
       moduleUrl: "https://szkr01.github.io/minifarm/minifarm.js",

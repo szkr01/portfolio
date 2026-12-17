@@ -54,7 +54,7 @@ export const articlePages: ArticlePageEntry[] = [
     slug: "contact",
     title: "Contact",
     sceneId: "contact",
-    themeMode: "light",
+    themeMode: "dark",
     component: ContactArticlePage,
     paneRatio: {
       canvas: 1,

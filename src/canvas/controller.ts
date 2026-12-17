@@ -326,6 +326,7 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
       }
       if (activeRuntimeKey === nextScene.runtimeKey) {
         themeSampler.setThemeMode(nextScene.themeMode ?? null);
+        themeSampler.setThemeStrategy(nextScene.themeStrategy ?? "peak");
         currentScene = nextScene;
         const runtime = runtimeInstances.get(nextScene.runtimeKey);
         if (runtime) {
@@ -350,6 +351,7 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
       }
       currentGlobalTimeMs = performance.now();
       themeSampler.setThemeMode(nextScene.themeMode ?? null);
+      themeSampler.setThemeStrategy(nextScene.themeStrategy ?? "peak");
       nextRuntime.renderer.resize(canvas.width, canvas.height);
       nextRuntime.renderer.render({
         globalTimeMs: currentGlobalTimeMs,
@@ -381,7 +383,8 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
       }
       themeSampler.beginTransition(
         nextRuntime.renderer.captureFrame() ?? nextRuntime.canvas,
-        nextScene.themeMode ?? null
+        nextScene.themeMode ?? null,
+        nextScene.themeStrategy ?? "peak"
       );
       transitionState = {
         definition: transition,

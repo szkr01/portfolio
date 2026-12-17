@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 2026-12-17
+- Contactページのテーマをダークに変更し、色抽出を安定したOklab平均ベース（`themeStrategy: "average"`）に切り替えて虹色フリッカーを解消。
 - AboutページのInterested Inに「Agent Loop Optimization」、Toolsに「Zed」「DeepSeek Harness」を追加。
 - Works（Graphics / Interactive）およびAboutページのRecent Worksに「FrameMesh」を追加。
 - AboutページのRecent Worksを最新作品（FastAnima、MethodHell、minifarm、GooseStack、computer-mcp、tab-fx-rack）に更新。

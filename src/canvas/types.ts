@@ -1,6 +1,7 @@
 export type CanvasSceneKind = "shader" | "image" | "video" | "interactive";
 export type CanvasActivationSource = "init" | "scroll" | "manual";
 export type CanvasThemeMode = "light" | "dark";
+export type CanvasThemeStrategy = "peak" | "average";
 
 export interface ShaderSceneSource {
   fragmentShader: string;
@@ -42,6 +43,7 @@ export interface CanvasSceneDefinition {
   runtimeKey: string;
   kind: CanvasSceneKind;
   themeMode?: CanvasThemeMode;
+  themeStrategy?: CanvasThemeStrategy;
   transitionId?: string;
   source: CanvasSceneSource;
 }

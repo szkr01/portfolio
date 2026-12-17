@@ -1,4 +1,4 @@
-import type { CanvasThemeMode, ThemeTokens } from "../types";
+import type { CanvasThemeMode, CanvasThemeStrategy, ThemeTokens } from "../types";
 import {
   fitChromaToGamut,
   getContrast,
@@ -47,10 +47,27 @@ function toThemeTokens(theme: ThemeState): ThemeTokens {
   };
 }
 
+function scaleOklabChroma(L: number, a: number, b: number, maxC: number, gain: number): Oklab {
+  const rawC = Math.hypot(a, b);
+  if (rawC < 1e-5 || maxC <= 0) {
+    return { L, a: 0, b: 0 };
+  }
+  const desiredC = Math.min(maxC, rawC * gain);
+  const { h } = oklabToOklch(L, a, b);
+  const fittedC = fitChromaToGamut(L, desiredC, h);
+  const scale = fittedC / rawC;
+  return { L, a: a * scale, b: b * scale };
+}
+
 export function createThemeSampler(size = 96): {
   sample(source: CanvasImageSource): ThemeTokens | null;
   setThemeMode(mode: CanvasThemeMode | null): void;
-  beginTransition(source: CanvasImageSource, mode: CanvasThemeMode | null): void;
+  setThemeStrategy(strategy: CanvasThemeStrategy): void;
+  beginTransition(
+    source: CanvasImageSource,
+    mode: CanvasThemeMode | null,
+    strategy?: CanvasThemeStrategy
+  ): void;
   transition(progress: number): ThemeTokens;
   step(): ThemeTokens;
   current(): ThemeTokens;
@@ -63,11 +80,13 @@ export function createThemeSampler(size = 96): {
   let targetTheme = cloneThemeState(defaultThemeOklab);
   let transitionFrom: ThemeState | null = null;
   let themeMode: CanvasThemeMode | null = null;
+  let themeStrategy: CanvasThemeStrategy = "peak";
 
   if (!context) {
     return {
       sample: () => null,
       setThemeMode: () => undefined,
+      setThemeStrategy: () => undefined,
       beginTransition: () => undefined,
       transition: () => toThemeTokens(currentTheme),
       step: () => toThemeTokens(currentTheme),
@@ -79,9 +98,13 @@ export function createThemeSampler(size = 96): {
     setThemeMode(mode) {
       themeMode = mode;
     },
-    beginTransition(source, mode) {
+    setThemeStrategy(strategy) {
+      themeStrategy = strategy;
+    },
+    beginTransition(source, mode, strategy = "peak") {
       const from = cloneThemeState(currentTheme);
       themeMode = mode;
+      themeStrategy = strategy;
       this.sample(source);
       transitionFrom = from;
       currentTheme = cloneThemeState(from);
@@ -110,6 +133,78 @@ export function createThemeSampler(size = 96): {
       context.clearRect(0, 0, size, size);
       context.drawImage(source, 0, 0, size, size);
       const imageData = context.getImageData(0, 0, size, size).data;
+
+      if (themeStrategy === "average") {
+        let count = 0;
+        let sumL = 0;
+        let sumA = 0;
+        let sumB = 0;
+        let weightedSum = 0;
+        let weightedA = 0;
+        let weightedB = 0;
+
+        for (let index = 0; index < imageData.length; index += 12) {
+          const r = imageData[index];
+          const g = imageData[index + 1];
+          const b = imageData[index + 2];
+          const a = imageData[index + 3];
+          if (a < 200) {
+            continue;
+          }
+          const oklab = rgbToOklab(r, g, b);
+          const chroma = Math.hypot(oklab.a, oklab.b);
+          const weight = 0.02 + Math.min(chroma, 0.2);
+          count += 1;
+          sumL += oklab.L;
+          sumA += oklab.a;
+          sumB += oklab.b;
+          weightedSum += weight;
+          weightedA += oklab.a * weight;
+          weightedB += oklab.b * weight;
+        }
+
+        if (count === 0) {
+          return null;
+        }
+
+        const meanL = sumL / count;
+        const meanA = sumA / count;
+        const meanB = sumB / count;
+        const accentMeanA = weightedA / weightedSum;
+        const accentMeanB = weightedB / weightedSum;
+        const isDark = themeMode === null ? meanL < 0.45 : themeMode === "dark";
+
+        const bgL = isDark ? 0.15 : 0.97;
+        const bgMaxC = isDark ? 0.018 : 0.01;
+        const surfaceL = isDark ? 0.21 : 0.94;
+        const borderL = isDark ? 0.28 : 0.9;
+        const textL = isDark ? 0.92 : 0.15;
+        const mutedL = isDark ? 0.66 : 0.45;
+        let accentL = isDark ? 0.76 : 0.5;
+        const accentMaxC = isDark ? 0.16 : 0.22;
+
+        const bg = scaleOklabChroma(bgL, meanA, meanB, bgMaxC, 0.5);
+        let accent = scaleOklabChroma(accentL, accentMeanA, accentMeanB, accentMaxC, 2.4);
+        let attempts = 0;
+        while (getContrast(accent, bg) < 4.5 && attempts < 4) {
+          accentL = isDark ? Math.min(0.9, accentL + 0.04) : Math.max(0.36, accentL - 0.04);
+          accent = scaleOklabChroma(accentL, accentMeanA, accentMeanB, accentMaxC, 2.4);
+          attempts += 1;
+        }
+
+        targetTheme = {
+          bg,
+          surface: scaleOklabChroma(surfaceL, meanA, meanB, bgMaxC * 1.25, 0.6),
+          text: scaleOklabChroma(textL, meanA, meanB, 0.008, 0.2),
+          muted: scaleOklabChroma(mutedL, meanA, meanB, 0.01, 0.25),
+          accent,
+          accent2: scaleOklabChroma(accentL, -accentMeanA, -accentMeanB, accentMaxC, 2.4),
+          border: scaleOklabChroma(borderL, meanA, meanB, bgMaxC * 1.5, 0.7)
+        };
+
+        return this.step();
+      }
+
       const bins = [];
 
       for (let index = 0; index < imageData.length; index += 12) {
@@ -222,6 +317,18 @@ export function createThemeSampler(size = 96): {
     },
     step() {
       const alpha = 0.08;
+      if (themeStrategy === "average") {
+        for (const key of Object.keys(currentTheme) as Array<keyof ThemeState>) {
+          const current = currentTheme[key];
+          const target = targetTheme[key];
+          currentTheme[key] = {
+            L: lerp(current.L, target.L, alpha),
+            a: lerp(current.a, target.a, alpha),
+            b: lerp(current.b, target.b, alpha)
+          };
+        }
+        return toThemeTokens(currentTheme);
+      }
       for (const key of Object.keys(currentTheme) as Array<keyof ThemeState>) {
         const current = currentTheme[key];
         const target = targetTheme[key];
