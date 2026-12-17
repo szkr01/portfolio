@@ -192,6 +192,10 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
           - Ghidra 12.1.4 のネイティブデコンパイラを Goose で再実装中のプロジェクト。
         </li>
         <li>
+          <strong><ArticleLink href="https://github.com/szkr01/KUE-CHIP2-TOOLKIT">KUE-CHIP2-TOOLKIT</ArticleLink></strong> (<ArticleLink href="https://szkr01.github.io/KUE-CHIP2-TOOLKIT/">Playground</ArticleLink>)
+          - KUE-CHIP2 用の TypeScript 製ツールキット。アセンブラ・逆アセンブラ・命令 / フェーズ単位エミュレータ・ブラウザ用プレイグラウンド・検証向け CLI を実装。
+        </li>
+        <li>
           <strong><ArticleLink href="https://github.com/szkr01/myJVM">myJVM</ArticleLink></strong>
           - Javaのクラスファイルを読み取り、簡易的なバイトコード解釈でmainメソッドを実行する小さなJVMインタプリタ実装。
         </li>
