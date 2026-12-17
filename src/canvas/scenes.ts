@@ -31,11 +31,17 @@ export const canvasScenes: CanvasSceneDefinition[] = [
   },
   {
     id: "contact",
-    runtimeKey: "image-drift",
-    kind: "image",
+    runtimeKey: "minifarm",
+    kind: "interactive",
     themeMode: "light",
     transitionId: "live-mix",
-    source: { src: imageDriftAsset }
+    source: {
+      moduleUrl: "https://szkr01.github.io/minifarm/minifarm.js",
+      assetBase: "https://szkr01.github.io/minifarm/",
+      initialTime: "day",
+      cycleDuration: 165,
+      sound: true
+    }
   },
   {
     id: "image-drift",

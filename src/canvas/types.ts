@@ -1,4 +1,4 @@
-export type CanvasSceneKind = "shader" | "image" | "video";
+export type CanvasSceneKind = "shader" | "image" | "video" | "interactive";
 export type CanvasActivationSource = "init" | "scroll" | "manual";
 export type CanvasThemeMode = "light" | "dark";
 
@@ -23,7 +23,19 @@ export interface VideoSceneSource {
   loop?: boolean;
 }
 
-export type CanvasSceneSource = ShaderSceneSource | ImageSceneSource | VideoSceneSource;
+export interface InteractiveSceneSource {
+  moduleUrl: string;
+  assetBase?: string;
+  initialTime?: number | "dawn" | "morning" | "day" | "afternoon" | "sunset" | "night";
+  cycleDuration?: number;
+  sound?: boolean;
+}
+
+export type CanvasSceneSource =
+  | ShaderSceneSource
+  | ImageSceneSource
+  | VideoSceneSource
+  | InteractiveSceneSource;
 
 export interface CanvasSceneDefinition {
   id: string;
@@ -70,6 +82,7 @@ export interface CanvasRenderer {
     | HTMLVideoElement
     | OffscreenCanvas
     | null;
+  getInteractiveElement?(): HTMLElement | null;
 }
 
 export type CanvasRendererFactory = (kind: CanvasSceneKind) => CanvasRenderer;

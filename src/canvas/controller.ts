@@ -84,6 +84,36 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
     return nextCanvas;
   }
 
+  function attachInteractiveElement(runtime: RuntimeInstance): HTMLElement | null {
+    const element = runtime.renderer.getInteractiveElement?.() ?? null;
+    if (element && canvas?.parentElement && element.parentElement !== canvas.parentElement) {
+      canvas.parentElement.appendChild(element);
+    }
+    return element;
+  }
+
+  function isDirectInteractive(runtime: RuntimeInstance | null): boolean {
+    if (!runtime || transitionState !== null) {
+      return false;
+    }
+    const element = runtime.renderer.getInteractiveElement?.() ?? null;
+    return Boolean(element && canvas?.parentElement && element.parentElement === canvas.parentElement);
+  }
+
+  function syncInteractivePresentation(): void {
+    const showDirect = transitionState === null;
+    for (const runtime of runtimeInstances.values()) {
+      const element = attachInteractiveElement(runtime);
+      if (!element) {
+        continue;
+      }
+      const isVisible = showDirect && runtime.key === activeRuntimeKey;
+      element.style.visibility = isVisible ? "visible" : "hidden";
+      element.style.pointerEvents = isVisible ? "auto" : "none";
+      element.style.zIndex = isVisible ? "1" : "0";
+    }
+  }
+
   function drawToVisible(source: CanvasImageSource): void {
     if (!canvas || !visibleContext) {
       return;
@@ -123,7 +153,9 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
     if (activeRuntime) {
       updateRuntimeFrame(activeRuntime, now);
       activeRuntime.renderer.render(activeRuntime.frame);
-      drawToVisible(activeRuntime.renderer.captureFrame() ?? activeRuntime.canvas);
+      if (!isDirectInteractive(activeRuntime)) {
+        drawToVisible(activeRuntime.renderer.captureFrame() ?? activeRuntime.canvas);
+      }
     }
   }
 
@@ -131,6 +163,7 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
     const existing = runtimeInstances.get(scene.runtimeKey);
     if (existing) {
       existing.scene = scene;
+      attachInteractiveElement(existing);
       return existing;
     }
     const width = canvas?.width ?? 1;
@@ -153,6 +186,7 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
         height
       }
     };
+    attachInteractiveElement(runtime);
     runtimeInstances.set(scene.runtimeKey, runtime);
     return runtime;
   }
@@ -210,9 +244,14 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
             disposeRuntime(transitionState.fromRuntimeKey);
           }
           transitionState = null;
+          syncInteractivePresentation();
         }
       } else if (now - lastSampleTime >= sampleIntervalMs) {
-        const nextTheme = themeSampler.sample(canvas);
+        const activeRuntime = runtimeInstances.get(activeRuntimeKey) ?? null;
+        const sampleSource = isDirectInteractive(activeRuntime)
+          ? (activeRuntime?.renderer.captureFrame() ?? canvas)
+          : canvas;
+        const nextTheme = themeSampler.sample(sampleSource);
         if (nextTheme) {
           emitTheme(nextTheme);
         }
@@ -255,7 +294,9 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
         runtime.canvas.height = canvas.height;
         runtime.renderer.mount(runtime.canvas);
         runtime.renderer.resize(canvas.width, canvas.height);
+        attachInteractiveElement(runtime);
       }
+      syncInteractivePresentation();
       emitTheme(themeSampler.current());
       startLoop();
     },
@@ -292,10 +333,19 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
           updateRuntimeFrame(runtime, currentGlobalTimeMs);
           runtime.renderer.render(runtime.frame);
         }
+        syncInteractivePresentation();
         return;
       }
       const nextRuntime = await ensureRuntimeLoaded(nextScene);
       if (activationId !== latestActivationId) {
+        if (
+          nextScene.kind !== "shader" &&
+          nextScene.runtimeKey !== activeRuntimeKey &&
+          transitionState?.fromRuntimeKey !== nextScene.runtimeKey &&
+          transitionState?.toRuntimeKey !== nextScene.runtimeKey
+        ) {
+          disposeRuntime(nextScene.runtimeKey);
+        }
         return;
       }
       currentGlobalTimeMs = performance.now();
@@ -310,7 +360,10 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
       if (!activeRuntimeKey || !previousScene) {
         activeRuntimeKey = nextScene.runtimeKey;
         currentScene = nextScene;
-        drawToVisible(nextRuntime.renderer.captureFrame() ?? nextRuntime.canvas);
+        syncInteractivePresentation();
+        if (!isDirectInteractive(nextRuntime)) {
+          drawToVisible(nextRuntime.renderer.captureFrame() ?? nextRuntime.canvas);
+        }
         return;
       }
       const transition = getTransitionDefinition(nextScene);
@@ -320,7 +373,10 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
           disposeRuntime(activeRuntimeKey);
         }
         activeRuntimeKey = nextScene.runtimeKey;
-        drawToVisible(nextRuntime.renderer.captureFrame() ?? nextRuntime.canvas);
+        syncInteractivePresentation();
+        if (!isDirectInteractive(nextRuntime)) {
+          drawToVisible(nextRuntime.renderer.captureFrame() ?? nextRuntime.canvas);
+        }
         return;
       }
       themeSampler.beginTransition(
@@ -334,6 +390,7 @@ export function createCanvasController(options: CanvasControllerOptions): Canvas
         startedAtMs: performance.now()
       };
       activeRuntimeKey = nextScene.runtimeKey;
+      syncInteractivePresentation();
     },
     subscribeTheme(listener) {
       themeListeners.add(listener);
