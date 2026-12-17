@@ -8,7 +8,7 @@ import ArticleTagList from "../../components/article/ArticleTagList.vue";
 import ArticleText from "../../components/article/ArticleText.vue";
 import InlineAccent from "../../components/article/InlineAccent.vue";
 import InlineCode from "../../components/article/InlineCode.vue";
-import ParallaxContainer from "../../components/article/ParallaxContainer.vue";
+import Live2DCharacter from "../../components/article/Live2DCharacter.vue";
 
 const interestedItems = [
   "Machine Learning",
@@ -53,7 +53,7 @@ const toolsItems = [
   <article>
     <header class="mb-12">
       <div class="my-8">
-        <ParallaxContainer />
+        <Live2DCharacter :boil-intensity="1.5" />
       </div>
       <ArticleHeading :level="1">
         About: 
