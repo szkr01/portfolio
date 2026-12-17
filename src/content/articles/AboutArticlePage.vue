@@ -97,6 +97,7 @@ const toolsItems = [
       </ArticleText>
       <ul class="list-disc pl-6 space-y-2 theme-text color-transition leading-relaxed">
         <li><strong><a href="https://github.com/szkr01/portfolio/" rel="noopener noreferrer" class="theme-accent hover:underline">portfolio</a></strong> - このページ自体</li>
+        <li><strong><a href="https://github.com/szkr01/FrameMesh" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">FrameMesh</a></strong> - 回転動画や複数視点の画像から3D三角形メッシュを作成・OBJ / GLB書き出しできるブラウザエディタ</li>
         <li><strong><a href="https://github.com/szkr01/FastAnima" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">FastAnima</a></strong> - Animaに特化したC++ / CUDA製の画像生成推論サーバー</li>
         <li><strong><a href="https://github.com/szkr01/MethodHell" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">MethodHell</a></strong> - メソッドチェーンとラムダ式だけで記述する、GCなし・静的型付けの式指向プログラミング言語</li>
         <li><strong><a href="https://github.com/szkr01/minifarm" target="_blank" rel="noopener noreferrer" class="theme-accent hover:underline">minifarm</a></strong> - Webページに埋め込めるMinecraft風の3Dミニチュア農園トイ（Contactページの左シーン）</li>

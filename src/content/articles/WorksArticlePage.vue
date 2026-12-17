@@ -78,6 +78,10 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
       <ArticleHeading :level="2" accent bordered>Graphics / Interactive</ArticleHeading>
       <ul class="list-disc pl-6 mt-4 space-y-2 theme-text color-transition leading-relaxed">
         <li>
+          <strong><ArticleLink href="https://github.com/szkr01/FrameMesh">FrameMesh</ArticleLink></strong> (<ArticleLink href="https://szkr01.github.io/FrameMesh/">Demo</ArticleLink>)
+          - 回転動画や複数アングルの画像から、2D 上で頂点を打ってつなぐだけで 3D 三角形メッシュを作成・OBJ / GLB 書き出しできるブラウザエディタ。
+        </li>
+        <li>
           <strong><ArticleLink href="https://github.com/szkr01/minifarm">minifarm</ArticleLink></strong> (<ArticleLink href="https://szkr01.github.io/minifarm/">Demo</ArticleLink>)
           - Web ページに埋め込める Minecraft 風の 3D ミニチュア農園トイ。
         </li>
