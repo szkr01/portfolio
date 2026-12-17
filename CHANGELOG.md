@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-17
+- Contactページに3Dミニチュア農園トイ「minifarm」を埋め込み。
+- WorksにFastAnima、minifarm、tab-fx-rack、computer-mcp、MethodHell、GooseStack、GooseDecompilerを追加。
+
 ## 2026-11-05
 - Worksの「My Article」にgpu-unlockとGeForceの演算性能制限を扱うZenn記事を追加。
 - Worksに「Audio / DSP」カテゴリを設け、VST3エフェクト「Spacify」を追加。

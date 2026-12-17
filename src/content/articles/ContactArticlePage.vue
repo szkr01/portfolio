@@ -20,5 +20,16 @@ import ArticleText from "../../components/article/ArticleText.vue";
         <ArticleLink href="https://github.com/szkr01/">GitHub - szkr01</ArticleLink>
       </ArticleText>
     </section>
+
+    <section class="mt-10">
+      <div class="w-full max-w-[360px] aspect-square overflow-hidden rounded-2xl border border-current/15">
+        <iframe
+          src="https://szkr01.github.io/minifarm/"
+          title="minifarm"
+          class="h-full w-full border-0"
+          loading="lazy"
+        />
+      </div>
+    </section>
   </article>
 </template>

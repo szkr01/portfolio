@@ -51,6 +51,11 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
       <ArticleHeading :level="2" accent bordered>Machine Learning</ArticleHeading>
       <ul class="list-disc pl-6 mt-4 space-y-2 theme-text color-transition leading-relaxed">
         <li>
+          <strong><ArticleLink>FastAnima</ArticleLink></strong> (Private)
+          <br/>
+          Anima に特化した C++ / CUDA 製の画像生成推論サーバー。Python / PyTorch 不要で BF16・INT8-ConvRot・Blackwell NVFP4・LoRA に対応。
+        </li>
+        <li>
           <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/DiT.html">pixelwise DiT</ArticleLink></strong>
           <br/>
           フルスクラッチで学習された、画像のピクセル単位で動作するTransformerベースのDiffusionモデル。非常に小さく、スマホで動作します。
@@ -72,6 +77,10 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
     <section class="mb-10">
       <ArticleHeading :level="2" accent bordered>Graphics / Interactive</ArticleHeading>
       <ul class="list-disc pl-6 mt-4 space-y-2 theme-text color-transition leading-relaxed">
+        <li>
+          <strong><ArticleLink href="https://github.com/szkr01/minifarm">minifarm</ArticleLink></strong> (<ArticleLink href="https://szkr01.github.io/minifarm/">Demo</ArticleLink>)
+          - Web ページに埋め込める Minecraft 風の 3D ミニチュア農園トイ。
+        </li>
         <li>
           <strong><ArticleLink href="https://github.com/szkr01/portfolio/blob/main/src/shaders/flow.frag">BlueFlow</ArticleLink></strong>
           - 左側のシーン。FBMを利用した流体のようなテクスチャ。GLSLフラグメントシェーダーで実装。
@@ -99,6 +108,10 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
     <section class="mb-10">
       <ArticleHeading :level="2" accent bordered>Audio / DSP</ArticleHeading>
       <ul class="list-disc pl-6 mt-4 space-y-2 theme-text color-transition leading-relaxed">
+        <li>
+          <strong><ArticleLink href="https://github.com/szkr01/tab-fx-rack">tab-fx-rack</ArticleLink></strong>
+          - YouTube / SoundCloud のタブ音声をリアルタイム加工する Chrome 拡張。6種エフェクトの順序変更・プリセット・スペクトラム表示に対応。
+        </li>
         <li>
           <strong><ArticleLink href="https://github.com/szkr01/Spacify">Spacify</ArticleLink></strong>
           - 1オクターブ上にピッチシフトしたファズとリバーブの残響を、原音に加算するVST3エフェクト。C++ / JUCEで実装。
@@ -129,6 +142,10 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
       <ArticleHeading :level="2" accent bordered>Tools / Web Apps</ArticleHeading>
       <ul class="list-disc pl-6 mt-4 space-y-2 theme-text color-transition leading-relaxed">
         <li>
+          <strong><ArticleLink href="https://github.com/szkr01/computer-mcp">computer-mcp</ArticleLink></strong>
+          - Windows タスクトレイに常駐し、Tailscale Funnel 経由で Gemini Connected App と接続する個人向け MCP サーバー。Rust 製。
+        </li>
+        <li>
           <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/OverSub.html">Sketch Book</ArticleLink></strong>
           - 読み音韻を意識しながら書ける歌詞エディタ。楽曲「<ArticleLink href="https://youtu.be/8T6zb3059P4?si=AyA1H89LCF4Etsaf">過置換</ArticleLink>」に影響を受け作成。
         </li>
@@ -158,6 +175,18 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
     <section class="mb-10">
       <ArticleHeading :level="2" accent bordered>Runtime / Reverse Engineering</ArticleHeading>
       <ul class="list-disc pl-6 mt-4 space-y-2 theme-text color-transition leading-relaxed">
+        <li>
+          <strong><ArticleLink href="https://github.com/szkr01/MethodHell">MethodHell</ArticleLink></strong> (<ArticleLink href="https://szkr01.github.io/MethodHell/">Playground</ArticleLink>)
+          - メソッドチェーンとラムダ式だけで記述する、GC なし・静的型付けの式指向プログラミング言語。C++ ネイティブコンパイラと Web Playground を実装。
+        </li>
+        <li>
+          <strong><ArticleLink href="https://github.com/szkr01/GooseStack">GooseStack</ArticleLink></strong>
+          - Ghidra 12.1.4 の Stack 解析器を並列 Goose エンジンで置換するネイティブ拡張。
+        </li>
+        <li>
+          <strong><ArticleLink>GooseDecompiler</ArticleLink></strong> (Private)
+          - Ghidra 12.1.4 のネイティブデコンパイラを Goose で再実装中のプロジェクト。
+        </li>
         <li>
           <strong><ArticleLink href="https://github.com/szkr01/myJVM">myJVM</ArticleLink></strong>
           - Javaのクラスファイルを読み取り、簡易的なバイトコード解釈でmainメソッドを実行する小さなJVMインタプリタ実装。
