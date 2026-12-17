@@ -14,6 +14,7 @@ const interestedItems = [
   "Machine Learning",
   "Rendering",
   "Reverse Engineering",
+  "Agent Loop Optimization",
   "Design",
   "Music",
 ];
@@ -36,12 +37,14 @@ const technicalSkillsItems = [
 
 const toolsItems = [
   "Visual Studio Code",
+  "Zed",
   "Antigravity",
   "WSL",
   "Git",
   "Ghidra/IDA Pro",
   "Codex",
   "Opencode",
+  "DeepSeek Harness",
   "Ableton Live",
   "Procreate",
   "Blender"
