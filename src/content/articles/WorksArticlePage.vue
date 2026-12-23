@@ -86,6 +86,10 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
           - 左側のシーン。FBMを利用した流体のようなテクスチャ。GLSLフラグメントシェーダーで実装。
         </li>
         <li>
+          <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/Lantern_Path_Tracer.html">Infinite Lanterns</ArticleLink></strong>
+          - WebGL2のパストレーシングで、無限に広がる3D格子ランタンをリアルタイム描画するインタラクティブな3Dシーン。
+        </li>
+        <li>
           <strong><ArticleLink href="https://github.com/szkr01/glassView">GlassView</ArticleLink></strong>
           - レイトレーシングを用いて、抽象的なガラス屈折エフェクトを適用するアプリ。
         </li>
@@ -152,10 +156,6 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
         <li>
           <strong><ArticleLink href="https://github.com/szkr01/ShaderEditor">Shader Editor</ArticleLink></strong>
           - レイマーチングシーン内のオブジェクトをブラウザから操作できるエディタ。
-        </li>
-        <li>
-          <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/Lantern_Path_Tracer.html">Infinite Lanterns</ArticleLink></strong>
-          - WebGL2のパストレーシングで、無限に広がる3D格子ランタンをリアルタイム描画するインタラクティブな3Dシーン。
         </li>
         <li>
           <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/">WASTE APPS</ArticleLink></strong>
