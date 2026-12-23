@@ -78,20 +78,12 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
       <ArticleHeading :level="2" accent bordered>Graphics / Interactive</ArticleHeading>
       <ul class="list-disc pl-6 mt-4 space-y-2 theme-text color-transition leading-relaxed">
         <li>
-          <strong><ArticleLink href="https://github.com/szkr01/FrameMesh">FrameMesh</ArticleLink></strong> (<ArticleLink href="https://szkr01.github.io/FrameMesh/">Demo</ArticleLink>)
-          - 回転動画や複数アングルの画像から、2D 上で頂点を打ってつなぐだけで 3D 三角形メッシュを作成・OBJ / GLB 書き出しできるブラウザエディタ。
-        </li>
-        <li>
           <strong><ArticleLink href="https://github.com/szkr01/minifarm">minifarm</ArticleLink></strong> (<ArticleLink href="https://szkr01.github.io/minifarm/">Demo</ArticleLink>)
           - Web ページに埋め込める Minecraft 風の 3D ミニチュア農園トイ。
         </li>
         <li>
           <strong><ArticleLink href="https://github.com/szkr01/portfolio/blob/main/src/shaders/flow.frag">BlueFlow</ArticleLink></strong>
           - 左側のシーン。FBMを利用した流体のようなテクスチャ。GLSLフラグメントシェーダーで実装。
-        </li>
-        <li>
-          <strong><ArticleLink href="https://github.com/szkr01/ShaderEditor">Shader Editor</ArticleLink></strong>
-          - レイマーチングシーン内のオブジェクトをブラウザから操作できるエディタ。
         </li>
         <li>
           <strong><ArticleLink href="https://github.com/szkr01/glassView">GlassView</ArticleLink></strong>
@@ -152,6 +144,18 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
         <li>
           <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/OverSub.html">Sketch Book</ArticleLink></strong>
           - 読み音韻を意識しながら書ける歌詞エディタ。楽曲「<ArticleLink href="https://youtu.be/8T6zb3059P4?si=AyA1H89LCF4Etsaf">過置換</ArticleLink>」に影響を受け作成。
+        </li>
+        <li>
+          <strong><ArticleLink href="https://github.com/szkr01/FrameMesh">FrameMesh</ArticleLink></strong> (<ArticleLink href="https://szkr01.github.io/FrameMesh/">Demo</ArticleLink>)
+          - 回転動画や複数アングルの画像から、2D 上で頂点を打ってつなぐだけで 3D 三角形メッシュを作成・OBJ / GLB 書き出しできるブラウザエディタ。
+        </li>
+        <li>
+          <strong><ArticleLink href="https://github.com/szkr01/ShaderEditor">Shader Editor</ArticleLink></strong>
+          - レイマーチングシーン内のオブジェクトをブラウザから操作できるエディタ。
+        </li>
+        <li>
+          <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/Lantern_Path_Tracer.html">Infinite Lanterns</ArticleLink></strong>
+          - WebGL2のパストレーシングで、無限に広がる3D格子ランタンをリアルタイム描画するインタラクティブな3Dシーン。
         </li>
         <li>
           <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/">WASTE APPS</ArticleLink></strong>
