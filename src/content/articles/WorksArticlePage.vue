@@ -154,22 +154,6 @@ import ArticleLink from "../../components/article/ArticleLink.vue";
           - 読み音韻を意識しながら書ける歌詞エディタ。楽曲「<ArticleLink href="https://youtu.be/8T6zb3059P4?si=AyA1H89LCF4Etsaf">過置換</ArticleLink>」に影響を受け作成。
         </li>
         <li>
-          <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/ParallaxGenerator.html">Parallax Generator</ArticleLink></strong>
-          - 視差効果を簡単に作成できるウェブアプリ。
-        </li>
-        <li>
-          <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/depth_map.html">Image to 3D Viewer</ArticleLink></strong>
-          - 画像の深度マップを推定し、簡単な3Dビューアで表示するウェブアプリ。
-        </li>
-        <li>
-          <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/QRtest.html">CuteR web</ArticleLink></strong>
-          - 画像を埋め込んだQRコードを生成できるウェブアプリ。<ArticleLink href="https://github.com/chinuno-usami/CuteR">CuteR</ArticleLink>のweb版。
-        </li>
-        <li>
-          <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/pages/AudioSorter.html">WaveSort</ArticleLink></strong>
-          - 音声をN分割し、ソートをした際にアクセスした音を構築するwebプレイグラウンド。
-        </li>
-        <li>
           <strong><ArticleLink href="https://szkr01.github.io/WASTE_APPS/">WASTE APPS</ArticleLink></strong>
           - 言語モデルで量産したアプリケーション群のインデックス。
         </li>
